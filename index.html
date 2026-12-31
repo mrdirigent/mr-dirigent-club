@@ -3,134 +3,198 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>mr.Dirigent.x — Жизнь как игра</title>
+  <title>mr.Dirigent.x — Система Масок и Секторов</title>
   <style>
     :root {
-      --bg: #09090b;
-      --panel: #121216;
-      --panel-2: #18181f;
-      --gold: #e6b84c;
-      --gold-soft: rgba(230, 184, 76, 0.18);
-      --text: #f4f4f6;
-      --muted: #a1a1aa;
-      --line: rgba(230, 184, 76, 0.28);
+      --bg: #070709;
+      --panel: #111116;
+      --panel-2: #17171f;
+      --gold: #e5b548;
+      --gold-2: #f7d784;
+      --gold-soft: rgba(229, 181, 72, 0.16);
+      --text: #f5f5f7;
+      --muted: #a8a8b3;
+      --line: rgba(229, 181, 72, 0.28);
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Inter, Arial, sans-serif;
-      background: radial-gradient(circle at top, #1b1508 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(229,181,72,0.18), transparent 45%),
+        radial-gradient(circle at 15% 40%, rgba(120,70,15,0.14), transparent 40%),
+        var(--bg);
+      min-height: 100vh;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 18px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(17,17,22,0.85);
+      color: var(--gold-2); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
     .hero {
-      text-align: center;
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 36px 24px;
-      background: linear-gradient(180deg, rgba(230,184,76,0.08), rgba(18,18,22,0.96));
-      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+      position: relative; overflow: hidden; text-align: center;
+      border: 1px solid var(--line); border-radius: 24px;
+      padding: 36px 22px;
+      background: linear-gradient(180deg, rgba(229,181,72,0.09), rgba(14,14,19,0.96));
+      box-shadow: 0 24px 70px rgba(0,0,0,0.72);
+      animation: fadeUp 0.55s ease both;
     }
-    .mask-slot {
-      width: 120px; height: 120px; margin: 0 auto 16px;
-      border-radius: 50%; border: 2px solid var(--gold);
-      display: grid; place-items: center; overflow: hidden;
-      background: #0d0d10; box-shadow: 0 0 30px var(--gold-soft);
+    .mask-frame {
+      width: 164px; height: 164px; margin: 0 auto 14px;
+      border-radius: 50%; border: 1.5px solid var(--line);
+      background: radial-gradient(circle, rgba(229,181,72,0.16), #09090c 72%);
+      display: grid; place-items: center;
+      box-shadow: 0 0 42px var(--gold-soft);
+      animation: pulseGlow 3.6s ease-in-out infinite;
     }
-    .mask-slot img { width: 100%; height: 100%; object-fit: cover; }
-    .mask-fallback { font-size: 44px; color: var(--gold); }
-    h1 { margin: 0; font-size: clamp(30px, 5vw, 48px); letter-spacing: 0.06em; color: var(--gold); }
-    .tag { display: inline-block; margin-top: 8px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
-    .manifesto { max-width: 780px; margin: 18px auto 0; color: #d4d4d8; font-size: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 22px; margin-top: 28px; }
+    .mask-frame svg, .mask-frame img { width: 132px; height: 132px; object-fit: contain; }
+    h1 { margin: 0; font-size: clamp(32px, 5vw, 50px); letter-spacing: 0.06em; color: var(--gold-2); }
+    .manifesto { max-width: 820px; margin: 14px auto 0; color: #dcdce3; font-size: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 22px; margin-top: 24px; }
     .card {
       background: var(--panel); border: 1px solid var(--line);
-      border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 14px;
+      border-radius: 20px; padding: 24px;
+      display: flex; flex-direction: column; gap: 14px;
+      animation: fadeUp 0.45s ease both;
     }
-    .card h2 { margin: 0; color: var(--gold); font-size: 22px; }
+    .card h2, .card h3 { margin: 0; color: var(--gold-2); }
     .muted { color: var(--muted); font-size: 14px; margin: 0; }
     .btn {
       cursor: pointer; border: 1px solid var(--gold); border-radius: 12px;
-      padding: 12px 16px; font-weight: 700; font-size: 14px;
-      background: var(--gold); color: #09090b; transition: 0.15s ease;
+      padding: 11px 16px; font-weight: 700; font-size: 14px;
+      background: linear-gradient(135deg, var(--gold-2), var(--gold));
+      color: #09090c; transition: transform 0.14s ease, filter 0.14s ease;
     }
-    .btn:hover { filter: brightness(1.08); }
-    .btn.ghost { background: transparent; color: var(--gold); }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab {
-      cursor: pointer; padding: 8px 12px; border-radius: 10px;
-      border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font-size: 13px;
-    }
-    .tab.active { background: var(--gold); color: #09090b; font-weight: 700; }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.ghost { background: transparent; color: var(--gold-2); }
+    .btn.sm { padding: 8px 12px; font-size: 13px; }
+    .bar { height: 7px; border-radius: 999px; background: #23232d; overflow: hidden; }
+    .bar > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width 0.3s ease; }
     .option {
       width: 100%; text-align: left; cursor: pointer;
-      padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12); background: var(--panel-2); color: var(--text);
+      padding: 13px 15px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--panel-2); color: var(--text); font-size: 14px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
     }
-    .option:hover, .option.selected { border-color: var(--gold); background: rgba(230,184,76,0.14); }
-    .bar { height: 6px; border-radius: 999px; background: #27272a; overflow: hidden; }
-    .bar > div { height: 100%; background: var(--gold); transition: width 0.25s ease; }
-    .nav-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
-    .result-box { border: 1px solid var(--gold); border-radius: 14px; padding: 18px; background: rgba(230,184,76,0.07); }
-    .rank { color: var(--gold); font-weight: 800; font-size: 18px; }
+    .option:hover { border-color: var(--gold); transform: translateX(3px); }
+    .option.selected { border-color: var(--gold-2); background: rgba(229,181,72,0.16); }
+    .nav-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .dossier {
+      border: 1px solid var(--gold); border-radius: 18px; padding: 22px;
+      background: linear-gradient(180deg, rgba(229,181,72,0.11), rgba(18,18,24,0.95));
+      display: grid; gap: 14px;
+    }
+    .meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .meter { background: var(--panel-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; }
+    .meter-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+    .modules { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 8px; }
+    .mod-btn {
+      text-align: left; cursor: pointer; border-radius: 14px; padding: 14px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+      display: flex; flex-direction: column; gap: 6px; transition: 0.16s ease;
+    }
+    .mod-btn:hover, .mod-btn.active { border-color: var(--gold-2); background: rgba(229,181,72,0.14); }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      cursor: pointer; padding: 8px 12px; border-radius: 10px;
+      border: 1px solid var(--line); background: var(--panel-2); color: var(--gold-2); font-size: 13px;
+    }
+    .chip.active { background: var(--gold); color: #09090c; font-weight: 700; }
+    .club-cta {
+      border: 1px dashed var(--gold); border-radius: 16px; padding: 18px;
+      background: rgba(229,181,72,0.07); margin-top: 12px;
+    }
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.78);
-      display: none; place-items: center; padding: 20px; z-index: 50;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+      display: none; place-items: center; padding: 20px; z-index: 60;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
       max-width: 520px; width: 100%; background: var(--panel);
-      border: 1px solid var(--gold); border-radius: 18px; padding: 24px;
+      border: 1px solid var(--gold); border-radius: 20px; padding: 24px;
     }
     footer {
-      margin-top: 36px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--muted);
+      margin-top: 38px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px;
     }
-    footer a { color: var(--gold); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-    .note { font-size: 12px; color: var(--muted); }
+    footer a { color: var(--gold-2); text-decoration: none; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 28px rgba(229,181,72,0.16); } 50% { box-shadow: 0 0 54px rgba(229,181,72,0.34); } }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <div class="topbar">
+      <span class="pill">mr.Dirigent.x · Игровая система</span>
+      <button class="btn ghost sm" type="button" id="soundToggle" onclick="toggleSound()">Звук: ВКЛ</button>
+    </div>
+
     <header class="hero">
-      <div class="mask-slot">
-        <img src="./mask.png" alt="mr.Dirigent mask" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-        <span class="mask-fallback" style="display:none;">♛</span>
+      <div class="mask-frame" title="mr.Dirigent">
+        <img src="./mask.png" alt="mr.Dirigent mask" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'">
+        <svg viewBox="0 0 200 130" fill="none" aria-label="Маска mr.Dirigent">
+          <defs>
+            <linearGradient id="gMask" x1="15" y1="15" x2="185" y2="115" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f9df94"/>
+              <stop offset="50%" stop-color="#dfa83b"/>
+              <stop offset="100%" stop-color="#8d6114"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 42 C52 24, 82 28, 100 44 C118 28, 148 24, 182 42 C178 78, 152 104, 122 98 C109 95, 104 84, 100 84 C96 84, 91 95, 78 98 C48 104, 22 78, 18 42 Z"
+                fill="url(#gMask)" stroke="#fbe4a6" stroke-width="2.2"/>
+          <path d="M40 58 Q62 46 82 60 Q62 74 40 58 Z" fill="#09090c"/>
+          <path d="M160 58 Q138 46 118 60 Q138 74 160 58 Z" fill="#09090c"/>
+          <path d="M75 42 Q100 54 125 42" stroke="#4a2e04" stroke-width="2" fill="none"/>
+        </svg>
       </div>
       <h1>mr.Dirigent</h1>
-      <div class="tag">mr.Dirigent.x · Секторы и роли</div>
+      <div class="pill" style="margin-top:8px;">Готов ли ты прокачать себя?</div>
       <p class="manifesto">
-        Готов ли ты прокачать себя и перестать играть по чужим правилам? Всё, кем ты себя считаешь сегодня —
-        лишь накопленный опыт, привычки и стереотипы, которые когда-то приняли за истину. Жизнь устроена как игра:
-        если тебя не устраивает текущий сценарий, ты можешь сменить оптику, снять старую маску и зайти в нужный сектор.
+        Всё, кем ты привык себя считать — лишь старый опыт, чужие сценарии и стереотипы, которые когда-то зашили в голову.
+        Жизнь устроена как игра: если текущая роль тебя душит, её можно снять. Пройди 10 простых вопросов, чтобы проявить свою маску,
+        разобрать уязвимости и открыть следующие ветки системы.
       </p>
     </header>
 
-    <main class="grid">
-      <section class="card" aria-label="Сектор I">
-        <div class="tag">Сектор I · Закрытый контур</div>
+    <div class="grid-2">
+      <section class="card">
+        <span class="pill">Сектор I · Закрытый контур</span>
         <h2>Доступ по допуску</h2>
         <p class="muted">
-          Сюда заходят те, кто готов к жёсткой сборке мышления, разбору сценариев и командной игре.
-          Паролей в открытом коде нет — вход открывается только после проверки заявки.
+          Внутри — закрытые разборы, сценарии влияния и работа над слабыми точками без лишнего шума.
+          Вход открывается только для участников клуба.
         </p>
-        <button class="btn" type="button" onclick="openAccessModal()">Войти в Сектор I</button>
-        <p class="note">Заявка на допуск: <strong>mr.dirigent.x@gmail.com</strong></p>
+        <button class="btn" type="button" onclick="openClubModal()">Перейти в Сектор I</button>
+        <p class="muted">Заявка: <strong style="color:var(--gold-2)">mr.dirigent.x@gmail.com</strong></p>
       </section>
 
-      <section class="card" aria-label="Сектор II">
-        <div class="tag">Сектор II · Кто ты сейчас?</div>
-        <h2>Диагностика и ранги масок</h2>
-        <div class="tabs" id="branchTabs"></div>
-        <div class="bar"><div id="progressFill" style="width:0%"></div></div>
-        <div id="quizArea"></div>
+      <section class="card" id="mainTestCard">
+        <span class="pill">Сектор II · Этап 1 из 2</span>
+        <h2>Кто ты сейчас? (10 вопросов)</h2>
+        <div class="bar"><div id="mainBar" style="width:0%"></div></div>
+        <div id="mainQuizArea"></div>
       </section>
-    </main>
+    </div>
+
+    <section class="card" id="systemHub" style="margin-top:24px; display:none;">
+      <span class="pill">Сектор II · Карта связок</span>
+      <h2>Твоё досье и связанные испытания</h2>
+      <div id="dossierArea"></div>
+      <div id="subModuleArea"></div>
+    </section>
 
     <footer>
-      <div>mr.Dirigent.x · Инструмент сценариев и самодиагностики (не является меддиагнозом).</div>
+      <div>mr.Dirigent.x · Игровая самодиагностика (не является медицинским диагнозом).</div>
       <div>
         <a href="./terms.html">Terms of Service</a> ·
         <a href="./privacy.html">Privacy Policy</a>
@@ -138,195 +202,31 @@
     </footer>
   </div>
 
-  <div class="modal-backdrop" id="accessModal" onclick="if(event.target===this)closeAccessModal()">
+  <div class="modal-backdrop" id="clubModal" onclick="if(event.target===this)closeClubModal()">
     <div class="modal">
-      <div class="tag">Доступ закрыт</div>
-      <h3 style="color:var(--gold);margin:10px 0 8px;">Только для участников клуба</h3>
+      <span class="pill">Доступ закрыт</span>
+      <h3 style="margin:12px 0 8px;">Только для участников клуба</h3>
       <p class="muted">
-        Этот сектор закрыт. Для подачи заявки на допуск напиши на почту
-        <strong>mr.dirigent.x@gmail.com</strong> и укажи свой результат из сектора «Кто ты сейчас?».
+        Этот сектор закрыт. Для подачи заявки на допуск напиши на <strong>mr.dirigent.x@gmail.com</strong>
+        и прикрепи свою маску и ключевые уязвимости после прохождения тестов.
       </p>
       <div class="nav-row" style="margin-top:18px;">
         <button class="btn" type="button" onclick="copyEmail()">Скопировать e-mail</button>
-        <button class="btn ghost" type="button" onclick="closeAccessModal()">Закрыть</button>
+        <button class="btn ghost" type="button" onclick="closeClubModal()">Закрыть</button>
       </div>
-      <p class="note" id="copyStatus" style="margin-top:10px;"></p>
+      <p class="muted" id="emailStatus" style="margin-top:10px;"></p>
     </div>
   </div>
 
   <script>
-    const BRANCHES = {
-      personality: {
-        label: "Личность",
-        questions: [
-          {
-            q: "Как ты чаще всего считываешь людей в новом круге?",
-            options: [
-              { text: "Сразу чувствую их боль и настроение, иногда в ущерб себе", scores: { empath: 3, balancer: 1 } },
-              { text: "Вижу эмоции насквозь, но использую их как рычаг", scores: { dark_empath: 3, mach: 2 } },
-              { text: "Оцениваю статус, выгоду и то, как они усиливают мою позицию", scores: { narc: 2, mach: 3 } },
-              { text: "Спокойно наблюдаю паттерны без лишней драмы", scores: { balancer: 3, psychopath: 1 } }
-            ]
-          },
-          {
-            q: "Что происходит, когда план рушится в последний момент?",
-            options: [
-              { text: "Холодный расчёт: эмоций ноль, только пересборка маршрута", scores: { psychopath: 3, mach: 2 } },
-              { text: "Держу удар и собираю команду вокруг новой цели", scores: { balancer: 2, narc: 2 } },
-              { text: "Тяжело переживаю атмосферу, но стараюсь всех поддержать", scores: { empath: 3 } },
-              { text: "Переворачиваю провал в пиар и личный миф", scores: { narc: 3, dark_empath: 2 } }
-            ]
-          },
-          {
-            q: "Твоё отношение к правилам игры?",
-            options: [
-              { text: "Правила — это черновик, который можно переписать", scores: { mach: 3, dark_empath: 2 } },
-              { text: "Уважаю рамки, пока они дают порядок и честность", scores: { balancer: 3, empath: 1 } },
-              { text: "Главное правило — моя свобода и автономия", scores: { psychopath: 2, narc: 2 } },
-              { text: "Тонко чувствую, где можно надавить незаметно", scores: { dark_empath: 3 } }
-            ]
-          }
-        ],
-        profiles: {
-          empath: { name: "Эмпат", rank: "Маска II ранга", desc: "Высокая считка состояний. Главный риск — раствориться в чужих сценариях; задача — поставить границы." },
-          dark_empath: { name: "Тёмный эмпат", rank: "Маска IV ранга", desc: "Понимаешь людей глубоко, но не обязан их спасать. Сильное оружие в переговорах, если держать этический якорь." },
-          narc: { name: "Нарцисс / Образ", rank: "Маска III ранга", desc: "Фокус на масштабе, статусе и витрине. Работает на прорыв, но требует опоры на реальные навыки, а не только на аплодисменты." },
-          mach: { name: "Макиавеллист", rank: "Маска IV ранга", desc: "Стратег ходов и долгих комбинаций. Умеешь ждать момента, но рискуешь потерять доверие, если играешь в закрытую со всеми." },
-          balancer: { name: "Балансирующий тип", rank: "Маска III ранга", desc: "Умеешь переключать регистры без перекосов. Редкая устойчивость, которой часто не хватает резкого удара." },
-          psychopath: { name: "Холодный прагматик (психопатический профиль)", rank: "Маска V ранга", desc: "Минимальная эмоциональная просадка под давлением. В игровой модели — железный нерв, требующий жёстких личных правил." }
-        }
-      },
-      weaknesses: {
-        label: "Уязвимости",
-        questions: [
-          {
-            q: "Где чаще всего утекает твоя энергия?",
-            options: [
-              { text: "В мрачные прогнозы: «всё равно будет хуже»", scores: { pessimist: 3 } },
-              { text: "В эмоциональные качели от мелких триггеров", scores: { unstable: 3 } },
-              { text: "В попытку проконтролировать каждый шаг", scores: { controller: 3 } }
-            ]
-          },
-          {
-            q: "Как ты реагируешь на критику?",
-            options: [
-              { text: "Воспринимаю как подтверждение своих страхов", scores: { pessimist: 2, unstable: 2 } },
-              { text: "Вспыхиваю или резко закрываюсь", scores: { unstable: 3 } },
-              { text: "Начинаю перепроверять и переделывать всё сам", scores: { controller: 3 } }
-            ]
-          }
-        ],
-        profiles: {
-          pessimist: { name: "Пессимист-радар", rank: "Маска II ранга", desc: "Хорошо видишь риски, но режешь себе скорость. Переводи скепсис в чек-лист, а не в приговор." },
-          unstable: { name: "Эмоционально нестабильный", rank: "Маска II ранга", desc: "Высокая амплитуда реакций. Нужны паузы перед решением и жёсткий режим сна/тела." },
-          controller: { name: "Гиперконтролёр", rank: "Маска III ранга", desc: "Тянешь всё в одиночку и выгораешь. Делегирование — твой главный апгрейд." }
-        }
-      },
-      strengths: {
-        label: "Сильные стороны",
-        questions: [
-          {
-            q: "Что даёт тебе преимущество в долгую?",
-            options: [
-              { text: "Умение видеть окно возможностей там, где другие ноют", scores: { optimist: 3 } },
-              { text: "Дисциплина, выносливость и сборка систем", scores: { strong: 3 } },
-              { text: "Умение просчитывать 2–3 шага вперёд", scores: { strategist: 3 } }
-            ]
-          },
-          {
-            q: "Какой ресурс ты восстанавливаешь быстрее всего?",
-            options: [
-              { text: "Настрой и веру в исход", scores: { optimist: 2, strong: 1 } },
-              { text: "Физическую форму и порядок вокруг", scores: { strong: 3 } },
-              { text: "Ясность карты и цифр", scores: { strategist: 3 } }
-            ]
-          }
-        ],
-        profiles: {
-          optimist: { name: "Оптимист действия", rank: "Маска III ранга", desc: "Генерируешь движение и тянешь за собой других. Главное — не путать веру с игнорированием фактов." },
-          strong: { name: "Сильный тип", rank: "Маска IV ранга", desc: "Опора на тело, характер и исполнение. Там, где теория буксует, ты дожимаешь делом." },
-          strategist: { name: "Стратег", rank: "Маска IV ранга", desc: "Видишь архитектуру и последствия. Усиливайся быстрыми тестами, чтобы не застревать в планировании." }
-        }
-      }
-    };
-
-    let currentBranch = "personality";
-    let step = 0;
-    let answers = [];
-
-    function renderTabs() {
-      const el = document.getElementById("branchTabs");
-      el.innerHTML = "";
-      Object.entries(BRANCHES).forEach(([key, b]) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tab" + (key === currentBranch ? " active" : "");
-        btn.textContent = b.label;
-        btn.onclick = () => { currentBranch = key; step = 0; answers = []; renderQuiz(); };
-        el.appendChild(btn);
-      });
-    }
-
-    function renderQuiz() {
-      renderTabs();
-      const branch = BRANCHES[currentBranch];
-      const total = branch.questions.length;
-      const area = document.getElementById("quizArea");
-      const fill = document.getElementById("progressFill");
-
-      if (step >= total) {
-        fill.style.width = "100%";
-        const totals = {};
-        answers.forEach(opt => {
-          Object.entries(opt.scores).forEach(([k, v]) => { totals[k] = (totals[k] || 0) + v; });
-        });
-        const bestKey = Object.keys(branch.profiles).sort((a, b) => (totals[b] || 0) - (totals[a] || 0))[0];
-        const profile = branch.profiles[bestKey];
-        area.innerHTML = `
-          <div class="result-box">
-            <div class="rank">${profile.rank} · ${profile.name}</div>
-            <p style="margin:10px 0 0;">${profile.desc}</p>
-          </div>
-          <div class="nav-row" style="margin-top:14px;">
-            <button class="btn" type="button" onclick="restartQuiz()">Пройти заново</button>
-            <button class="btn ghost" type="button" onclick="openAccessModal()">Запросить Сектор I</button>
-          </div>
-        `;
-        return;
-      }
-
-      fill.style.width = `${(step / total) * 100}%`;
-      const qObj = branch.questions[step];
-      const picked = answers[step];
-
-      area.innerHTML = `
-        <p class="muted">Вопрос ${step + 1} из ${total}</p>
-        <h3 style="margin:6px 0 12px;font-size:18px;">${qObj.q}</h3>
-        <div style="display:grid;gap:8px;">
-          ${qObj.options.map((opt, i) => `
-            <button type="button" class="option ${picked === opt ? "selected" : ""}" onclick="selectOption(${i})">${opt.text}</button>
-          `).join("")}
-        </div>
-        <div class="nav-row">
-          <button class="btn ghost" type="button" ${step === 0 ? "disabled" : ""} onclick="prevStep()">Назад</button>
-          <button class="btn" type="button" ${!picked ? "disabled" : ""} onclick="nextStep()">${step === total - 1 ? "Результат" : "Далее"}</button>
-        </div>
-      `;
-    }
-
-    function selectOption(i) { answers[step] = BRANCHES[currentBranch].questions[step].options[i]; renderQuiz(); }
-    function prevStep() { if (step > 0) { step--; renderQuiz(); } }
-    function nextStep() { if (answers[step]) { step++; renderQuiz(); } }
-    function restartQuiz() { step = 0; answers = []; renderQuiz(); }
-
-    function openAccessModal() { document.getElementById("copyStatus").textContent = ""; document.getElementById("accessModal").classList.add("open"); }
-    function closeAccessModal() { document.getElementById("accessModal").classList.remove("open"); }
-    function copyEmail() {
-      navigator.clipboard?.writeText("mr.dirigent.x@gmail.com");
-      document.getElementById("copyStatus").textContent = "Скопировано: mr.dirigent.x@gmail.com";
-    }
-
-    renderQuiz();
-  </script>
-</body>
-</html>
+    let soundEnabled = true;
+    let audioCtx = null;
+    function playTone(freq = 330, dur = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponential
